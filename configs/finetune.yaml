@@ -1,0 +1,21 @@
+# Fine-tune the released flat-ground policy on your own motions: set the paths of your training and validation sets
+# below (or with --set). The run validates as it trains, lowers the learning rate and stops by itself (auto_stop), and
+# writes the best validated policy to <run-dir>/policy.pt. Every setting not listed here keeps the paper's value.
+init_checkpoint: checkpoints/flat.pt       # weights, normalizers and optimizer states (iterations count from zero)
+motions: data/my_study/train/motions.npz
+spawn_activations: data/my_study/train/spawn_activations.npz
+fast: true                       # CUDA graphs and overlapped collection, as in the paper
+warmup_steps: 4000               # control steps with the new motions in the replay buffer before the first update
+wm_warmup_updates: 100           # world-model updates before the policy changes
+iterations: 20000                # at most: auto_stop ends the run
+auto_stop:
+  enabled: true
+  motions: data/my_study/validation/motions.npz
+  spawn_activations: data/my_study/validation/spawn_activations.npz
+  every: 250                     # policy updates between validations (paper: 500)
+  median_of: 2                   # paper: 4
+  min_points: 4                  # paper: 8
+  min_updates: 1000              # paper: 2000
+  window: 1000                   # paper: 2000
+  threshold: 0.15                # m, success distance of the validation (paper: 0.3 m, the training threshold, which
+                                 # a released policy already passes on nearly every clip)

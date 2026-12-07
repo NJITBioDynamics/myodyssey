@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.venv/
+*.pt
+*.npz
+!assets/geometry.pt
+/data/
+/runs/
+/checkpoints/
+/studies/
+/exports/
+/kit_terrain/
+/results.json
+/released.json
+/assets/geometry_fit.json

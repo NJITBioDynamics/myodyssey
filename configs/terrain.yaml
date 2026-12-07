@@ -1,0 +1,16 @@
+# Terrain stage of the paper: continues from the flat-stage checkpoint (weights, normalizers and optimizer state),
+# adds the box terrain with the heightmap input and perturbed references. Every setting not listed here keeps the
+# paper's value (myodyssey/learning/trainer.py).
+motions: data/bones_terrain/train/motions.npz
+spawn_activations: data/bones_terrain/train/spawn_activations.npz
+init_checkpoint: checkpoints/flat.pt
+fast: true                 # CUDA graphs and overlapped collection, as in the paper
+iterations: 14305
+lr_drop_iteration: 9607
+warmup_steps: 4000          # fill the replay buffer with the new scenes first
+wm_warmup_updates: 100
+perturbed_references: true
+env:
+  terrain_envs: 1024        # these worlds play terrain clips, the other 3,072 flat clips
+model:
+  heightmap: true

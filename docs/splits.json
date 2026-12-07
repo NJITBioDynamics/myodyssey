@@ -1,0 +1,162 @@
+{
+ "note": "Held-out subjects of every data source of the paper and of the example dataset: validation (choosing the checkpoint) and test (the reported results). The training split of a source is every other subject. Subjects under excluded are in no split. scripts/prepare_dataset.py --split reads this file.",
+ "bones_seed": {
+  "note": "The flat-ground and box takes of BONES-SEED. Its mirrored takes are retargeted as subjects of their own, <actor>M (mocap2myo import bones-seed), and go with their actor.",
+  "validation": [
+   "A116",
+   "A116M",
+   "A118",
+   "A118M",
+   "A199",
+   "A199M",
+   "A211",
+   "A211M",
+   "A231",
+   "A231M",
+   "A354",
+   "A354M",
+   "A362",
+   "A362M",
+   "A406",
+   "A406M",
+   "A411",
+   "A411M",
+   "A467",
+   "A467M"
+  ],
+  "test": [
+   "A169",
+   "A169M",
+   "A174",
+   "A174M",
+   "A317",
+   "A317M",
+   "A385",
+   "A385M",
+   "A416",
+   "A416M",
+   "A469",
+   "A469M",
+   "A484",
+   "A484M",
+   "A523",
+   "A523M"
+  ]
+ },
+ "bones_seed_seats": {
+  "note": "The seat takes of BONES-SEED. Four validation and four test actors of their own, whose other takes stay in the training split of bones_seed. The validation and test actors of bones_seed are in no seat split. Mirrored takes as in bones_seed.",
+  "validation": [
+   "A063",
+   "A063M",
+   "A188",
+   "A188M",
+   "A286",
+   "A286M",
+   "A457",
+   "A457M"
+  ],
+  "test": [
+   "A099",
+   "A099M",
+   "A165",
+   "A165M",
+   "A494",
+   "A494M",
+   "A545",
+   "A545M"
+  ],
+  "excluded": [
+   "A116",
+   "A116M",
+   "A118",
+   "A118M",
+   "A169",
+   "A169M",
+   "A174",
+   "A174M",
+   "A199",
+   "A199M",
+   "A211",
+   "A211M",
+   "A231",
+   "A231M",
+   "A317",
+   "A317M",
+   "A354",
+   "A354M",
+   "A362",
+   "A362M",
+   "A385",
+   "A385M",
+   "A406",
+   "A406M",
+   "A411",
+   "A411M",
+   "A416",
+   "A416M",
+   "A467",
+   "A467M",
+   "A469",
+   "A469M",
+   "A484",
+   "A484M",
+   "A523",
+   "A523M"
+  ]
+ },
+ "gait120": {
+  "note": "S015 has no static trial, which the calibration of the retargeting needs.",
+  "validation": [
+   "S007",
+   "S010",
+   "S027",
+   "S054",
+   "S083",
+   "S101",
+   "S103",
+   "S111",
+   "S114"
+  ],
+  "test": [
+   "S008",
+   "S017",
+   "S026",
+   "S062",
+   "S064",
+   "S071",
+   "S074",
+   "S085",
+   "S086",
+   "S094"
+  ],
+  "excluded": [
+   "S015"
+  ]
+ },
+ "vielemeyer_ramps": {
+  "validation": [
+   "Ref03"
+  ],
+  "test": [
+   "Ref09",
+   "Ref10"
+  ]
+ },
+ "moissenet2019": {
+  "note": "Level walking at five speeds (Schreiber & Moissenet 2019), in the example dataset.",
+  "validation": [
+   "2015021",
+   "2015026",
+   "2015027",
+   "2015030",
+   "2015032"
+  ],
+  "test": [
+   "2015035",
+   "2015037",
+   "2015041",
+   "2015042",
+   "2015043"
+  ]
+ }
+}

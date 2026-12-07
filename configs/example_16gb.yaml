@@ -1,0 +1,24 @@
+# configs/example.yaml for GPUs with 16 GB of memory or more: the same run with smaller batches. Every setting not
+# listed here keeps the paper's value.
+motions: data/example/train/motions.npz
+spawn_activations: data/example/train/spawn_activations.npz
+geometry: assets/geometry.pt     # fitted muscle-path surrogate of this body model
+iterations: 20000                # at most: auto_stop ends the run
+model:
+  heightmap: true
+env:
+  n_envs: 1024                   # parallel worlds (paper: 4096)
+  terrain_envs: 512              # worlds that play the terrain clips, the others play the level walking
+learner:
+  policy_batch: 512              # imagined rollouts per policy update (paper: 4096)
+auto_stop:                       # learning-rate drop, stop and checkpoint choice from the validation set
+  enabled: true
+  motions: data/example/val/motions.npz
+  spawn_activations: data/example/val/spawn_activations.npz
+  every: 250                     # policy updates between validations (paper: 500)
+  median_of: 2                   # paper: 4
+  min_points: 4                  # paper: 8
+  min_updates: 1000              # paper: 2000
+  window: 1000                   # paper: 2000
+  threshold: 0.15                # m, success distance of the validation (paper: 0.3 m, the training threshold, which
+                                 # nearly every clip of this validation set passes)

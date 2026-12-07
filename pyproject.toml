@@ -1,0 +1,26 @@
+[project]
+name = "myodyssey"
+version = "0.1.0"
+description = "A muscle-driven motion generalist trained through a differentiable musculoskeletal world model"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+dependencies = [
+  "numpy",
+  "torch>=2.10",
+  "mujoco==3.11.0",
+  "mujoco-warp==3.11.0",
+  "warp-lang==1.14.0",
+  "musclemimic-models==1.0.6",
+  "pyyaml",
+  "scipy",
+  "imageio[ffmpeg]",
+  "matplotlib",
+  "huggingface_hub>=0.34",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["myodyssey*"]

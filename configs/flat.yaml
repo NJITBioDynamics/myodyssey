@@ -1,0 +1,8 @@
+# Flat-ground stage of the paper. Every setting not listed here keeps the paper's value
+# (myodyssey/learning/trainer.py: TrainConfig, EnvConfig, TaskConfig, LearnerConfig, ModelConfig).
+motions: data/bones_flat/train/motions.npz
+spawn_activations: data/bones_flat/train/spawn_activations.npz
+geometry: assets/geometry.pt     # fitted muscle-path surrogate of this body model
+fast: true                 # CUDA graphs and overlapped collection, as in the paper
+iterations: 11357          # the paper's run stopped here, after the validation success stopped improving
+lr_drop_iteration: 6860    # learning rate x 0.3 from here on, where the validation success first plateaued
